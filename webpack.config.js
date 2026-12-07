@@ -14,6 +14,7 @@ module.exports = {
       patterns: [
         { from: "index.html", to: "index.html" },
         { from: "style.css", to: "style.css" },
+        { from: "script.js", to: "script.js" },
         { from: "favicon.ico", to: "favicon.ico" }
       ]
     })

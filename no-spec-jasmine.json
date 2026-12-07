@@ -1,0 +1,6 @@
+{
+  "spec_dir": "empty-specs",
+  "spec_files": ["**/*[sS]pec.?(m)js"],
+  "helpers": [],
+  "random": true
+}

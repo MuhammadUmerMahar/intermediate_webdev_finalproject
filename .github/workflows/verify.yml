@@ -1,0 +1,43 @@
+name: Verify Interest Rate Calculator
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Capture Jasmine no-spec output
+        shell: bash
+        run: |
+          printf '$ npx jasmine --config=no-spec-jasmine.json\n' | tee no-spec
+          npx jasmine --config=no-spec-jasmine.json 2>&1 | tee -a no-spec
+      - name: Capture passing Jasmine tests
+        shell: bash
+        run: |
+          printf '$ npx jasmine\n' | tee both-tests-passed
+          npx jasmine 2>&1 | tee -a both-tests-passed
+      - name: Capture Webpack production build
+        shell: bash
+        run: |
+          printf '$ npx webpack\n' | tee dist-directory
+          npx webpack 2>&1 | tee -a dist-directory
+      - name: Upload task evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: task-terminal-output
+          path: |
+            no-spec
+            both-tests-passed
+            dist-directory
+          if-no-files-found: error
